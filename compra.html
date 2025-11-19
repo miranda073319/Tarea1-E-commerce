@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cocina de la Muralla - Compra</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="css/paginas.css" rel="stylesheet">
+</head>
+
+<body>
+  <a href="#contenido" class="visually-hidden-focusable">Saltar al contenido</a>
+  <a href="#footer" class="visually-hidden-focusable">Saltar al pie de página</a>
+
+  <nav class="navbar navbar-expand-lg fixed-top shadow-sm justify-content-center" role="navigation" aria-label="Menú principal">
+    <a class="navbar-brand d-flex align-items-center" href="index.html" aria-label="Ir a la página de inicio">
+      <img src="img/logo.png" alt="Logotipo de Cocina de la Muralla">
+      <span>Cocina de la Muralla</span>
+    </a>
+  </nav>
+
+  <main id="contenido" class="container py-5" style="margin-top:100px;" role="main">
+    <h1 class="mb-4">Formulario de compra</h1>
+    <form action="confirmacion.html" method="get" aria-labelledby="formulario-compra">
+      
+      <fieldset class="mb-4">
+        <legend id="formulario-compra" class="h2">Información de contacto</legend>
+        <div class="mb-3">
+          <label for="nombre" class="form-label">Nombre completo *</label>
+          <input type="text" class="form-control" id="nombre" name="nombre" required aria-required="true">
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Correo electrónico *</label>
+          <input type="email" class="form-control" id="email" name="email" required aria-required="true">
+        </div>
+        <div class="mb-3">
+          <label for="telefono" class="form-label">Teléfono</label>
+          <input type="tel" class="form-control" id="telefono" name="telefono" aria-describedby="ayuda-telefono">
+          <div id="ayuda-telefono" class="form-text">Opcional: agrega un número para contacto rápido</div>
+        </div>
+      </fieldset>
+
+      <fieldset class="mb-4">
+        <legend class="h2">Dirección de entrega</legend>
+        <div class="mb-3"><label for="calle" class="form-label">Calle y número *</label><input type="text" class="form-control" id="calle" name="calle" required></div>
+        <div class="mb-3"><label for="colonia" class="form-label">Colonia *</label><input type="text" class="form-control" id="colonia" name="colonia" required></div>
+        <div class="mb-3"><label for="cp" class="form-label">Código postal *</label><input type="text" class="form-control" id="cp" name="cp" pattern="[0-9]{5}" required aria-describedby="ayuda-cp"></div>
+        <div id="ayuda-cp" class="form-text">Ingresa 5 dígitos numéricos</div>
+        <div class="mb-3"><label for="ciudad" class="form-label">Ciudad *</label><input type="text" class="form-control" id="ciudad" name="ciudad" required></div>
+        <div class="mb-3"><label for="estado" class="form-label">Estado *</label><input type="text" class="form-control" id="estado" name="estado" required></div>
+      </fieldset>
+
+      <fieldset class="mb-4">
+        <legend class="h2">Selecciona productos</legend>
+        <p class="form-text">Indica la cantidad de cada producto que deseas comprar</p>
+
+        <div class="row mb-2 align-items-center">
+          <label for="pozole" class="col-sm-6 col-form-label">Pozole tradicional ($120)</label>
+          <div class="col-sm-6">
+            <input type="number" class="form-control" id="pozole" name="pozole" min="0" max="10" value="0" aria-label="Cantidad de Pozole tradicional">
+          </div>
+        </div>
+
+        <div class="row mb-2 align-items-center">
+          <label for="panuchos" class="col-sm-6 col-form-label">Panuchos de cochinita ($95)</label>
+          <div class="col-sm-6">
+            <input type="number" class="form-control" id="panuchos" name="panuchos" min="0" max="10" value="0" aria-label="Cantidad de Panuchos de cochinita">
+          </div>
+        </div>
+
+        <div class="row mb-2 align-items-center">
+          <label for="queso" class="col-sm-6 col-form-label">Queso fundido ($110)</label>
+          <div class="col-sm-6">
+            <input type="number" class="form-control" id="queso" name="queso" min="0" max="10" value="0" aria-label="Cantidad de Queso fundido">
+          </div>
+        </div>
+
+        <div class="row mb-2 align-items-center">
+          <label for="tostadas" class="col-sm-6 col-form-label">Tostadas de pollo ($85)</label>
+          <div class="col-sm-6">
+            <input type="number" class="form-control" id="tostadas" name="tostadas" min="0" max="10" value="0" aria-label="Cantidad de Tostadas de pollo">
+          </div>
+        </div>
+
+        <div class="row mb-2 align-items-center">
+          <label for="ensalada" class="col-sm-6 col-form-label">Ensalada fresca ($75)</label>
+          <div class="col-sm-6">
+            <input type="number" class="form-control" id="ensalada" name="ensalada" min="0" max="10" value="0" aria-label="Cantidad de Ensalada fresca">
+          </div>
+        </div>
+
+        <div class="row mb-2 align-items-center">
+          <label for="pasta" class="col-sm-6 col-form-label">Pasta Alfredo ($130)</label>
+          <div class="col-sm-6">
+            <input type="number" class="form-control" id="pasta" name="pasta" min="0" max="10" value="0" aria-label="Cantidad de Pasta Alfredo">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="mb-4">
+        <legend class="h2">Método de pago</legend>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="pago" id="tarjeta" value="tarjeta" required aria-required="true">
+          <label class="form-check-label" for="tarjeta">Tarjeta</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="pago" id="efectivo" value="efectivo">
+          <label class="form-check-label" for="efectivo">Efectivo a la entrega</label>
+        </div>
+      </fieldset>
+
+      <div class="mb-3">
+        <label for="comentarios" class="form-label">Comentarios adicionales</label>
+        <textarea class="form-control" id="comentarios" name="comentarios" rows="3" aria-label="Campo para comentarios adicionales"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Confirmar pedido</button>
+      <button type="reset" class="btn btn-secondary">Limpiar</button>
+    </form>
+  </main>
+
+  <footer id="footer" class="text-center py-3 mt-4" role="contentinfo">
+    <p>&copy; 2025 Cocina de la Muralla</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
